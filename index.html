@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Tug of War</title>
+<meta name="description" content="A tug of war game where kids pull the flag by solving maths problems. Typed answers, word problems, and automatic difficulty.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="setup">
+  <h1>Math Tug of War 🤼</h1>
+  <p class="sub">Solve problems to pull the flag to your side. Pull it all the way and the other team falls in the mud!</p>
+  <h2>Who is playing?</h2>
+  <div class="row">
+    <button class="chip" data-g="mode" data-v="robot">Me vs robot</button>
+    <button class="chip" data-g="mode" data-v="two">2 players, 1 screen</button>
+    <button class="chip" data-g="mode" data-v="practice">Practice, no pressure</button>
+  </div>
+  <h2>How do you answer?</h2>
+  <div class="row">
+    <button class="chip" data-g="input" data-v="choice">Tap an answer</button>
+    <button class="chip" data-g="input" data-v="type">Type the answer</button>
+  </div>
+  <h2>Pick your math</h2>
+  <div class="row">
+    <button class="chip" data-g="ops" data-v="+">+ Add</button>
+    <button class="chip" data-g="ops" data-v="-">− Subtract</button>
+    <button class="chip" data-g="ops" data-v="×">× Multiply</button>
+    <button class="chip" data-g="ops" data-v="÷">÷ Divide</button>
+    <button class="chip" data-g="words" data-v="1">📖 Word problems</button>
+  </div>
+  <h2>How hard?</h2>
+  <div class="row">
+    <button class="chip" data-g="level" data-v="0">Easy</button>
+    <button class="chip" data-g="level" data-v="1">Medium</button>
+    <button class="chip" data-g="level" data-v="2">Hard</button>
+    <button class="chip" data-g="level" data-v="3">Auto</button>
+  </div>
+  <button class="go" id="start">Start pulling!</button>
+  <h2>Your progress</h2>
+  <div id="prog"></div>
+  <button class="link" id="reset">Reset progress</button>
+  <p class="tip">Progress is saved only in this browser. Nothing is sent anywhere.</p>
+</main>
+
+<section id="game" hidden>
+  <div class="panel" id="p0"><div class="who"><b id="n0"></b><span id="s0"></span></div><div class="q" id="q0"></div><div class="ch" id="c0"></div><div class="msg" id="m0"></div></div>
+  <div id="field">
+    <div class="pit"></div><div class="mid"></div>
+    <div id="rig"><div class="team l" id="tl">🧒🧒🧒</div><div class="rope"><span id="flag">🚩</span></div><div class="team r" id="tr">🧒🧒🧒</div></div>
+    <button id="fab">Menu</button>
+  </div>
+  <div class="panel" id="p1"><div class="who"><b id="n1"></b><span id="s1"></span></div><div class="q" id="q1"></div><div class="ch" id="c1"></div><div class="msg" id="m1"></div></div>
+</section>
+
+<div id="over" hidden><div><h2 id="ot"></h2><p id="od" class="tip"></p><div class="row" style="justify-content:center"><button class="chip" id="again">Play again</button><button class="chip" id="menu2">Change settings</button></div></div></div>
+<script src="game.js"></script>
+</body>
+</html>
